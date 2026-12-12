@@ -12,17 +12,12 @@
 declare(strict_types = 1);
 
 use Rector\CodeQuality\Rector\Class_\ConvertStaticToSelfRector;
-use Rector\CodeQuality\Rector\If_\ExplicitBoolCompareRector;
 use Rector\CodeQuality\Rector\Isset_\IssetOnPropertyObjectToPropertyExistsRector;
 use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\If_\RemoveAlwaysTrueIfConditionRector;
 use Rector\DeadCode\Rector\If_\RemoveDeadInstanceOfRector;
 use Rector\DeadCode\Rector\StaticCall\RemoveParentCallWithoutParentRector;
 use Rector\DeadCode\Rector\StmtsAwareInterface\RemoveDeadInstanceOfAssertRector;
-use Rector\Naming\Rector\Assign\RenameVariableToMatchMethodCallReturnTypeRector;
-use Rector\Naming\Rector\Class_\RenamePropertyToMatchTypeRector;
-use Rector\Naming\Rector\ClassMethod\RenameParamToMatchTypeRector;
-use Rector\Naming\Rector\ClassMethod\RenameVariableToMatchNewTypeRector;
 use Rector\Php80\Rector\Class_\AnnotationToAttributeRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\YieldDataProviderRector;
@@ -41,11 +36,7 @@ return RectorConfig::configure()
         codeQuality: true,
         typeDeclarations: true,
         typeDeclarationDocblocks: true,
-        naming: true,
         namedArgs: true,
-        instanceOf: true,
-        if: true,
-        earlyReturn: true,
         phpunitCodeQuality: true,
         phpunitNarrowAsserts: true,
         phpunitMockToStub: true,
@@ -62,11 +53,6 @@ return RectorConfig::configure()
         PreferPHPUnitThisCallRector::class,
         AssertFuncCallToPHPUnitAssertRector::class,
         YieldDataProviderRector::class,
-        RenameVariableToMatchMethodCallReturnTypeRector::class,
-        RenameVariableToMatchNewTypeRector::class,
-        RenamePropertyToMatchTypeRector::class,
-        RenameParamToMatchTypeRector::class,
-        ExplicitBoolCompareRector::class,
         NoSetupWithParentCallOverrideRector::class,
         ConvertStaticToSelfRector::class,
         IssetOnPropertyObjectToPropertyExistsRector::class,
